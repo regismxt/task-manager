@@ -1,0 +1,12 @@
+# Dependências
+node_modules/
+
+# Variáveis de ambiente (NUNCA sobe isso!)
+.env
+
+# Build
+dist/
+build/
+
+# SO
+.DS_Store
