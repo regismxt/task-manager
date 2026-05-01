@@ -13,4 +13,8 @@ app.use('/api/tasks', taskRoutes)
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => app.listen(3001, () => console.log('Server on :3001')))
-  .catch(err => console.error(err))
+  .catch(err => console.error('ERRO MONGOOSE:', err))
+
+// Captura qualquer erro não tratado
+process.on('uncaughtException', (err) => console.error('ERRO NÃO TRATADO:', err))
+process.on('unhandledRejection', (err) => console.error('PROMISE REJEITADA:', err))
